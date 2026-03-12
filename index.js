@@ -8,7 +8,9 @@ const app = express()
 
 app.use(cors())
 app.use(express.json())
-
+app.get("/", (req, res) => {
+    res.send("Library Management API is running successfully ")
+})
 
 
 mongoose.connect(process.env.MONGO_URI)
