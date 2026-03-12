@@ -9,9 +9,7 @@ const app = express()
 app.use(cors())
 app.use(express.json())
 
-/* ==============================
-   MONGODB CONNECTION
-================================*/
+
 
 mongoose.connect(process.env.MONGO_URI)
 .then(()=>{
@@ -21,9 +19,7 @@ mongoose.connect(process.env.MONGO_URI)
     console.log(err)
 })
 
-/* ==============================
-   BOOK SCHEMA
-================================*/
+
 
 const bookSchema = new mongoose.Schema({
 
@@ -89,9 +85,7 @@ const bookSchema = new mongoose.Schema({
 
 const Book = mongoose.model("Book",bookSchema)
 
-/* ==============================
-   ADD BOOK
-================================*/
+
 
 app.post("/books",async(req,res)=>{
 
@@ -112,9 +106,6 @@ app.post("/books",async(req,res)=>{
 })
 
 
-/* ==============================
-   GET ALL BOOKS
-================================*/
 
 app.get("/books",async(req,res)=>{
 
@@ -133,10 +124,7 @@ app.get("/books",async(req,res)=>{
 })
 
 
-/* ==============================
-   SEARCH BOOK
-   IMPORTANT: MUST COME BEFORE /:id
-================================*/
+
 
 app.get("/books/search",async(req,res)=>{
 
@@ -159,9 +147,7 @@ app.get("/books/search",async(req,res)=>{
 })
 
 
-/* ==============================
-   GET BOOK BY ID
-================================*/
+
 
 app.get("/books/:id",async(req,res)=>{
 
@@ -184,9 +170,7 @@ app.get("/books/:id",async(req,res)=>{
 })
 
 
-/* ==============================
-   UPDATE BOOK
-================================*/
+
 
 app.put("/books/:id",async(req,res)=>{
 
@@ -213,9 +197,7 @@ app.put("/books/:id",async(req,res)=>{
 })
 
 
-/* ==============================
-   DELETE BOOK
-================================*/
+
 
 app.delete("/books/:id",async(req,res)=>{
 
@@ -238,9 +220,6 @@ app.delete("/books/:id",async(req,res)=>{
 })
 
 
-/* ==============================
-   SERVER START
-================================*/
 
 const PORT = process.env.PORT || 5000
 
